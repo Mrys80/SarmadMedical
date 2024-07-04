@@ -39,5 +39,13 @@ public enum Messages
 
     [Display(Name = nameof(UsernameOrPasswordIncorrect), Description = "نام کاربری یا کلمه عبور نادرست است.")]
     UsernameOrPasswordIncorrect = 440,
+    
+    [Display(Name = nameof(AuthCodeWrong), Description = "کد فعال سازی اشتباه وارد شده است.")]
+    AuthCodeWrong = 1246,
+    
+    
+    [Display(Name = nameof(WaitUntilSmsSend), Description = "لطفا تا زمان ارسال پیامک صبر کنید.")]
+    WaitUntilSmsSend = 110,
+
 
 }
