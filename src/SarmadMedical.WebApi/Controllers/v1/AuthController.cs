@@ -17,27 +17,6 @@ public class AuthController : BaseSimpleController
     }
     
 
-    [HttpPost("[action]")]
-    [AllowAnonymous]
-    public async Task<IActionResult> Login([FromBody] LoginDto loginDto, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var result = await _authService.Login(loginDto, cancellationToken);
-
-            if (!result.IsSuccess)
-                return BadRequest(result);
-
-            return Ok(result);
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine("###### Login error ######");
-            Console.WriteLine(e);
-            throw;
-        }
-    }
-
     
 
     

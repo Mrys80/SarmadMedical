@@ -19,6 +19,8 @@ public enum Messages
     [Display(Name = nameof(UserNotFound), Description = "کاربر یافت نشد")]
     UserNotFound = 405,
 
+    [Display(Name = nameof(SuccessfullyDone), Description = "با موفقیت انجام شد.")]
+    SuccessfullyDone = 1253,
 
     [Display(Name = nameof(UsernameExists), Description = "نام کاربری نباید تکراری باشد.")]
     UsernameExists = 963,
@@ -39,5 +41,13 @@ public enum Messages
 
     [Display(Name = nameof(UsernameOrPasswordIncorrect), Description = "نام کاربری یا کلمه عبور نادرست است.")]
     UsernameOrPasswordIncorrect = 440,
+    
+    [Display(Name = nameof(AuthCodeWrong), Description = "کد فعال سازی اشتباه وارد شده است.")]
+    AuthCodeWrong = 1246,
+    
+    
+    [Display(Name = nameof(WaitUntilSmsSend), Description = "لطفا تا زمان ارسال پیامک صبر کنید.")]
+    WaitUntilSmsSend = 110,
+
 
 }
