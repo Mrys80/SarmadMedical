@@ -54,6 +54,28 @@ public class Repository<TEntity> : IRepository<TEntity>, IScopedDependency
         return await Entities.FirstOrDefaultAsync(filter, cancellationToken);
     }
 
+    public virtual async ValueTask<List<TEntity>> GetListAsync(
+        Expression<Func<TEntity, bool>> filter,
+        int? skip = null,
+        int? take = null,
+        CancellationToken cancellationToken = default)
+    {
+        var query = Entities.Where(filter);
+
+        if (skip.HasValue)
+        {
+            query = query.Skip(skip.Value);
+        }
+
+        if (take.HasValue)
+        {
+            query = query.Take(take.Value);
+        }
+
+        return await query.ToListAsync(cancellationToken);
+    }
+
+
     public virtual ValueTask<TEntity> GetByIdAsync(CancellationToken cancellationToken, params object[] ids)
     {
         return Entities.FindAsync(ids, cancellationToken);

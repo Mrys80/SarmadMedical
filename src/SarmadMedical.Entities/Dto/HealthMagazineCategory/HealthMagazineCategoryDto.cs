@@ -1,0 +1,12 @@
+﻿using SarmadMedical.Common.Entities.Abstracts;
+
+namespace SarmadMedical.Entities.Dto.HealthMagazineCategory;
+
+public class HealthMagazineCategoryDto: IDto
+{
+    public int Id { get; set; }
+    
+    public string Title { get; set; }
+    
+    public int ImageId { get; set; }
+}

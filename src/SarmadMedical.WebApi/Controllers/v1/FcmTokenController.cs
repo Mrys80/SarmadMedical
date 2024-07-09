@@ -5,6 +5,8 @@ using SarmadMedical.WebFramework.Api;
 
 namespace SarmadMedical.WebApi.Controllers.v1;
 
+[ApiVersion("1")]
+
 public class FcmTokenController: BaseController
 {
     private readonly IFcmTokenService _fcmTokenService;
