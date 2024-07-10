@@ -3,7 +3,7 @@ using SarmadMedical.Entities.Dto.HealthMagazineCategory;
 using SarmadMedical.Services.Abstracts;
 using SarmadMedical.WebFramework.Api;
 
-namespace SarmadMedical.WebApi.Controllers;
+namespace SarmadMedical.WebApi.Controllers.v1;
 
 [ApiVersion("1")]
 public class HealthMagazineCategoryController : BaseController
