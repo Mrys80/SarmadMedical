@@ -16,7 +16,7 @@ public class SessionService : ISessionService, IScopedDependency
     private readonly IRepository<Session> _sessionRepository;
     private readonly JwtSetting _jwtSetting;
 
-    public SessionService(IRepository<Session> sessionRepository, IOptionsSnapshot<Setting> setting)
+    public SessionService(IRepository<Session> sessionRepository, IOptions<Setting> setting)
     {
         _sessionRepository = sessionRepository;
         _jwtSetting = setting.Value.JwtSetting;

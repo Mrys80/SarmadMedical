@@ -10,9 +10,15 @@ using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRepository)
-    : IHealthMagazineService, IScopedDependency
+public class HealthMagazineService : IHealthMagazineService, IScopedDependency
 {
+    private readonly IRepository<HealthMagazine> _healthMagazineRepository;
+
+    public HealthMagazineService(IRepository<HealthMagazine> healthMagazineRepository)
+    {
+        _healthMagazineRepository = healthMagazineRepository;
+    }
+
     public async Task<DataResult<HealthMagazineDto>> AddHealthMagazine(HealthMagazineAddDto healthMagazineAddDto,
         CurrentUserDto currentUser,
         CancellationToken cancellationToken)
@@ -29,7 +35,7 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
             IsDeleted = false
         };
 
-        await healthMagazineRepository.AddAsync(healthMagazine, cancellationToken);
+        await _healthMagazineRepository.AddAsync(healthMagazine, cancellationToken);
 
         var healthMagazineDto = healthMagazine.Adapt<HealthMagazineDto>();
 
@@ -40,7 +46,7 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
         HealthMagazineUpdateDto healthMagazineUpdateDto, CurrentUserDto currentUser,
         CancellationToken cancellationToken)
     {
-        var healthMagazine = await healthMagazineRepository.GetAsync(
+        var healthMagazine = await _healthMagazineRepository.GetAsync(
             hm =>
                 hm.Id == healthMagazineUpdateDto.Id &&
                 hm.IsDeleted == false,
@@ -54,7 +60,7 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
         healthMagazine.Hashtags = healthMagazineUpdateDto.Hashtags;
 
 
-        await healthMagazineRepository.UpdateAsync(healthMagazine, cancellationToken);
+        await _healthMagazineRepository.UpdateAsync(healthMagazine, cancellationToken);
 
         var hmDto = healthMagazine.Adapt<HealthMagazineDto>();
 
@@ -64,7 +70,7 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
     public async Task<ListResult<List<HealthMagazinesDto>>> GetAllHealthMagazines(
         HealthMagazineGetDto healthMagazineGetDto, CancellationToken cancellationToken)
     {
-        var healthMagazines = await healthMagazineRepository.GetListAsync(
+        var healthMagazines = await _healthMagazineRepository.GetListAsync(
             hm =>
                 hm.IsDeleted == false &&
                 hm.HealthMagazineCategoryId == healthMagazineGetDto.CategoryId,
@@ -80,25 +86,24 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
 
     public async Task<DataResult<HealthMagazineDto>> GetHealthMagazineById(int id, CancellationToken cancellationToken)
     {
-        var healthMagazine = await healthMagazineRepository.GetAsync(
+        var healthMagazine = await _healthMagazineRepository.GetAsync(
             hm =>
                 hm.Id == id &&
                 hm.IsDeleted == false,
             cancellationToken
         );
-        
-        await healthMagazineRepository.UpdateAsync(healthMagazine, cancellationToken);
+
+        await _healthMagazineRepository.UpdateAsync(healthMagazine, cancellationToken);
 
         var hmDto = healthMagazine.Adapt<HealthMagazineDto>();
 
         return new SuccessDataResult<HealthMagazineDto>(hmDto);
-        
     }
 
     public async Task<Result> DeleteHealthMagazine(int id, CurrentUserDto currentUser,
         CancellationToken cancellationToken)
     {
-        var healthMgazine = await healthMagazineRepository.GetAsync(
+        var healthMgazine = await _healthMagazineRepository.GetAsync(
             hm =>
                 hm.Id == id &&
                 hm.IsDeleted == false,
@@ -107,7 +112,7 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
 
         healthMgazine.IsDeleted = true;
 
-        await healthMagazineRepository.UpdateAsync(healthMgazine, cancellationToken);
+        await _healthMagazineRepository.UpdateAsync(healthMgazine, cancellationToken);
 
         return new SuccessResult(Messages.SuccessfullyDone);
     }

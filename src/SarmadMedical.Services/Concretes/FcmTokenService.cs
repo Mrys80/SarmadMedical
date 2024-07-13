@@ -12,10 +12,18 @@ using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class FcmTokenService(IOptions<Setting> setting,IRepository<User> userRepository) : IFcmTokenService, IScopedDependency
+public class FcmTokenService : IFcmTokenService, IScopedDependency
 {
-    private readonly FcmSetting _fcmSetting = setting.Value.FcmSetting;
-    
+    private readonly IRepository<User> _userRepository;
+    private readonly FcmSetting _fcmSetting;
+
+
+    public FcmTokenService(IOptions<Setting> setting, IRepository<User> userRepository)
+    {
+        _userRepository = userRepository;
+        _fcmSetting = setting.Value.FcmSetting;
+    }
+
     public string Encrypt(string plainText)
     {
         var encryptionKey = _fcmSetting.Key;
@@ -62,13 +70,14 @@ public class FcmTokenService(IOptions<Setting> setting,IRepository<User> userRep
         return srDecrypt.ReadToEnd();
     }
 
-    public async Task<IResult> UpdateFcmToken(string token, CurrentUserDto currentUser, CancellationToken cancellationToken)
+    public async Task<IResult> UpdateFcmToken(string token, CurrentUserDto currentUser,
+        CancellationToken cancellationToken)
     {
-        var user = await userRepository.GetAsync(user => user.Id == currentUser.UserId, cancellationToken);
+        var user = await _userRepository.GetAsync(user => user.Id == currentUser.UserId, cancellationToken);
 
         user.FcmToken = Encrypt(token);
-        
-        await userRepository.UpdateAsync( user,cancellationToken);
+
+        await _userRepository.UpdateAsync(user, cancellationToken);
 
         return new SuccessResult(Messages.SuccessfullyDone);
     }

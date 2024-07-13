@@ -164,7 +164,7 @@ public class AuthService : IAuthService, IScopedDependency
                 select new RoleDto { Id = role.Id, Title = role.Title })
             .ToListAsync(cancellationToken);
 
-        return [..data];
+        return data;
     }
     
     
