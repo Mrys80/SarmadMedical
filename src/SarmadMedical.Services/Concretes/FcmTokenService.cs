@@ -12,28 +12,22 @@ using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class FcmTokenService : IFcmTokenService, IScopedDependency
+public class FcmTokenService(IOptions<Setting> setting, IRepository<User> userRepository)
+    : IFcmTokenService, IScopedDependency
 {
-    private readonly IRepository<User> _userRepository;
-    private readonly FcmSetting _fcmSetting;
+    private readonly FcmSetting _fcmSetting = setting.Value.FcmSetting;
 
 
-    public FcmTokenService(IOptions<Setting> setting, IRepository<User> userRepository)
-    {
-        _userRepository = userRepository;
-        _fcmSetting = setting.Value.FcmSetting;
-    }
-
-    public string Encrypt(string plainText)
+    private string Encrypt(string plainText)
     {
         var encryptionKey = _fcmSetting.Key;
         var encryptedText = "";
 
         try
         {
-            using Aes aesAlg = Aes.Create();
+            using var aesAlg = Aes.Create();
             aesAlg.Key = Encoding.UTF8.GetBytes(encryptionKey);
-            aesAlg.IV = new byte[16]; // Initialization vector; should be unique and random for each encryption
+            aesAlg.IV = new byte[16]; 
 
             var encryptor = aesAlg.CreateEncryptor(aesAlg.Key, aesAlg.IV);
 
@@ -45,7 +39,6 @@ public class FcmTokenService : IFcmTokenService, IScopedDependency
         }
         catch (Exception ex)
         {
-            // Handle exceptions, log, or throw further
             throw new Exception("Encryption failed.", ex);
         }
 
@@ -73,11 +66,11 @@ public class FcmTokenService : IFcmTokenService, IScopedDependency
     public async Task<IResult> UpdateFcmToken(string token, CurrentUserDto currentUser,
         CancellationToken cancellationToken)
     {
-        var user = await _userRepository.GetAsync(user => user.Id == currentUser.UserId, cancellationToken);
+        var user = await userRepository.GetAsync(user => user.Id == currentUser.UserId, cancellationToken);
 
         user.FcmToken = Encrypt(token);
 
-        await _userRepository.UpdateAsync(user, cancellationToken);
+        await userRepository.UpdateAsync(user, cancellationToken);
 
         return new SuccessResult(Messages.SuccessfullyDone);
     }
