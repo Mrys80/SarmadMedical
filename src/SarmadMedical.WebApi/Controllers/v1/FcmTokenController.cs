@@ -7,20 +7,13 @@ namespace SarmadMedical.WebApi.Controllers.v1;
 
 [ApiVersion("1")]
 
-public class FcmTokenController: BaseController
+public class FcmTokenController(IHttpContextAccessor httpContextAccessor, IFcmTokenService fcmTokenService)
+    : BaseController(httpContextAccessor)
 {
-    private readonly IFcmTokenService _fcmTokenService;
-
-    public FcmTokenController(IHttpContextAccessor httpContextAccessor, IFcmTokenService fcmTokenService ) : base(
-        httpContextAccessor)
-    {
-        _fcmTokenService = fcmTokenService ;
-    }
-    
     [HttpPut("[action]")]
-    public async Task<IActionResult> UpdateFcmToken([FromBody] string token,CurrentUserDto currentUser,CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdateFcmToken([FromBody] string token,CancellationToken cancellationToken)
     {
-        var result = await _fcmTokenService.UpdateFcmToken(token , currentUser , cancellationToken);
+        var result = await fcmTokenService.UpdateFcmToken(token , CurrentUser , cancellationToken);
 
         if (!result.IsSuccess)
             return BadRequest(result);
