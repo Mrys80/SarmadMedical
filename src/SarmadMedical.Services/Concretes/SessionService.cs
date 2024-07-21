@@ -11,20 +11,14 @@ using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class SessionService : ISessionService, IScopedDependency
+public class SessionService(IRepository<Session> sessionRepository, IOptions<Setting> setting)
+    : ISessionService, IScopedDependency
 {
-    private readonly IRepository<Session> _sessionRepository;
-    private readonly JwtSetting _jwtSetting;
-
-    public SessionService(IRepository<Session> sessionRepository, IOptions<Setting> setting)
-    {
-        _sessionRepository = sessionRepository;
-        _jwtSetting = setting.Value.JwtSetting;
-    }
+    private readonly JwtSetting _jwtSetting = setting.Value.JwtSetting;
 
     public async Task<IDataResult<SessionDto>> Get(Guid id, CancellationToken cancellationToken)
     {
-        var session = await _sessionRepository.GetAsync(s => s.Id == id, cancellationToken);
+        var session = await sessionRepository.GetAsync(s => s.Id == id, cancellationToken);
 
         if (session is null)
         {
@@ -47,7 +41,7 @@ public class SessionService : ISessionService, IScopedDependency
             RegDate = DateTime.Now
         };
 
-        await _sessionRepository.AddAsync(session, cancellationToken);
+        await sessionRepository.AddAsync(session, cancellationToken);
 
         return await Get(session.Id, cancellationToken);
     }
