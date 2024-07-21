@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Microsoft.EntityFrameworkCore;
 using SarmadMedical.Common.Abstracts;
 using SarmadMedical.Common.Utilities.Enums;
 using SarmadMedical.Common.Utilities.Results;
@@ -37,12 +38,12 @@ public class HealthMagazineCategoryService(IRepository<HealthMagazineCategory> h
         HealthMagazineCategoryUpdateDto healthMagazineCategoryUpdateDto,
         CancellationToken cancellationToken)
     {
-            var healthMgazineCategory = await healthMagazineCategoryRepository.GetAsync(
-                hc =>
-                    hc.Id == healthMagazineCategoryUpdateDto.Id &&
-                    hc.IsDeleted == false,
-                cancellationToken
-            );
+        var healthMgazineCategory = await healthMagazineCategoryRepository.GetAsync(
+            hc =>
+                hc.Id == healthMagazineCategoryUpdateDto.Id &&
+                hc.IsDeleted == false,
+            cancellationToken
+        );
 
         healthMgazineCategory.Title = healthMagazineCategoryUpdateDto.Title;
         healthMgazineCategory.ImageId = healthMagazineCategoryUpdateDto.ImageId;
@@ -58,14 +59,19 @@ public class HealthMagazineCategoryService(IRepository<HealthMagazineCategory> h
         HealthMagazineCategoryGetDto healthMagazineCategoryGetDto,
         CancellationToken cancellationToken)
     {
-        var healthMagazineCategories = await healthMagazineCategoryRepository.GetListAsync
-        (hmc =>
-                hmc.IsDeleted == false,
-            healthMagazineCategoryGetDto.Offset,
-            healthMagazineCategoryGetDto.Limit,
-            cancellationToken
-        );
+        var query = healthMagazineCategoryRepository.TableNoTracking
+            .Where(hb => hb.IsDeleted == false);
 
+        if (!string.IsNullOrEmpty(healthMagazineCategoryGetDto.Search))
+        {
+            query = query.Where(hb =>
+                hb.Title.Contains(healthMagazineCategoryGetDto.Search));
+        }
+
+        query = query.Skip(healthMagazineCategoryGetDto.Offset).Take(healthMagazineCategoryGetDto.Limit);
+
+
+        var healthMagazineCategories = await query.ToListAsync(cancellationToken);
 
         var hmcDtos = healthMagazineCategories.Adapt<List<HealthMagazineCategoryDto>>();
 

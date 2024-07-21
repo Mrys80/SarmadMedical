@@ -1,4 +1,5 @@
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 using SarmadMedical.Common.Abstracts;
 using SarmadMedical.Common.Utilities.Enums;
 using SarmadMedical.Common.Utilities.Results;
@@ -63,18 +64,36 @@ public class HealthBankService(IRepository<HealthBank> healthBankRepository) : I
 
     public async Task<ListResult<List<HealthBankDto>>> GetAllHealthBanks(HealthBankGetDto healthBankGetDto, CancellationToken cancellationToken)
     {
-        var healthBanks = await healthBankRepository.GetListAsync(
-            hb =>
-                hb.IsDeleted == false &&
-                hb.HealthBankCategoryId == healthBankGetDto.CategoryId,
-            healthBankGetDto.Offset,
-            healthBankGetDto.Limit,
-            cancellationToken
-        );
+        
+        
+        var query = healthBankRepository.TableNoTracking
+            .Where(hb => hb.IsDeleted == false && hb.HealthBankCategoryId == healthBankGetDto.CategoryId);
+
+        if (!string.IsNullOrEmpty(healthBankGetDto.Search))
+        {
+            query = query.Where(hb =>
+                hb.Title.Contains(healthBankGetDto.Search) || 
+                hb.Description.Contains(healthBankGetDto.Search));
+        }
+
+        if (healthBankGetDto.ProvinceId.HasValue)
+        {
+            query = query.Where(hb => hb.ProvinceId == healthBankGetDto.ProvinceId.Value);
+        }
+
+        if (healthBankGetDto.CityId.HasValue)
+        {
+            query = query.Where(hb => hb.CityId == healthBankGetDto.CityId.Value);
+        }
+
+        query = query.Skip(healthBankGetDto.Offset).Take(healthBankGetDto.Limit);
+
+        var healthBanks = await query.ToListAsync(cancellationToken);
 
         var hbDtos = healthBanks.Adapt<List<HealthBankDto>>();
 
         return new SuccessListResult<List<HealthBankDto>>(hbDtos);
+        
     }
 
     public async Task<DataResult<HealthBankCompleteDto>> GetHealthBankById(int id, CancellationToken cancellationToken)
