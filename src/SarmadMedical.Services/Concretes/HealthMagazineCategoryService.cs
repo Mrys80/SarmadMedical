@@ -10,17 +10,9 @@ using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class HealthMagazineCategoryService
+public class HealthMagazineCategoryService(IRepository<HealthMagazineCategory> healthMagazineCategoryRepository)
     : IHealthMagazineCategoryService, IScopedDependency
 {
-    private readonly IRepository<HealthMagazineCategory> _healthMagazineCategoryRepository;
-
-    public HealthMagazineCategoryService(IRepository<HealthMagazineCategory> healthMagazineCategoryRepository)
-    {
-        _healthMagazineCategoryRepository = healthMagazineCategoryRepository;
-    }
-
-
     public async Task<DataResult<HealthMagazineCategoryDto>> AddHealthMagazineCategory(
         HealthMagazineCategoryAddDto healthMagazineCategoryAddDto, CurrentUserDto currentUser,
         CancellationToken cancellationToken)
@@ -34,7 +26,7 @@ public class HealthMagazineCategoryService
             IsDeleted = false
         };
 
-        await _healthMagazineCategoryRepository.AddAsync(healthMagazineCategory, cancellationToken);
+        await healthMagazineCategoryRepository.AddAsync(healthMagazineCategory, cancellationToken);
 
         var healthMagazineCategoryDto = healthMagazineCategory.Adapt<HealthMagazineCategoryDto>();
 
@@ -45,17 +37,17 @@ public class HealthMagazineCategoryService
         HealthMagazineCategoryUpdateDto healthMagazineCategoryUpdateDto,
         CancellationToken cancellationToken)
     {
-        var healthMgazineCategory = await _healthMagazineCategoryRepository.GetAsync(
-            hc =>
-                hc.Id == healthMagazineCategoryUpdateDto.Id &&
-                hc.IsDeleted == false,
-            cancellationToken
-        );
+            var healthMgazineCategory = await healthMagazineCategoryRepository.GetAsync(
+                hc =>
+                    hc.Id == healthMagazineCategoryUpdateDto.Id &&
+                    hc.IsDeleted == false,
+                cancellationToken
+            );
 
         healthMgazineCategory.Title = healthMagazineCategoryUpdateDto.Title;
         healthMgazineCategory.ImageId = healthMagazineCategoryUpdateDto.ImageId;
 
-        await _healthMagazineCategoryRepository.UpdateAsync(healthMgazineCategory, cancellationToken);
+        await healthMagazineCategoryRepository.UpdateAsync(healthMgazineCategory, cancellationToken);
 
         var hcDto = healthMgazineCategory.Adapt<HealthMagazineCategoryDto>();
 
@@ -66,7 +58,7 @@ public class HealthMagazineCategoryService
         HealthMagazineCategoryGetDto healthMagazineCategoryGetDto,
         CancellationToken cancellationToken)
     {
-        var healthMagazineCategories = await _healthMagazineCategoryRepository.GetListAsync
+        var healthMagazineCategories = await healthMagazineCategoryRepository.GetListAsync
         (hmc =>
                 hmc.IsDeleted == false,
             healthMagazineCategoryGetDto.Offset,
@@ -82,7 +74,7 @@ public class HealthMagazineCategoryService
 
     public async Task<Result> DeleteHealthMagazineCategory(int id, CancellationToken cancellationToken)
     {
-        var healthMgazineCategory = await _healthMagazineCategoryRepository.GetAsync(
+        var healthMgazineCategory = await healthMagazineCategoryRepository.GetAsync(
             hc =>
                 hc.Id == id &&
                 hc.IsDeleted == false,
@@ -91,7 +83,7 @@ public class HealthMagazineCategoryService
 
         healthMgazineCategory.IsDeleted = true;
 
-        await _healthMagazineCategoryRepository.UpdateAsync(healthMgazineCategory, cancellationToken);
+        await healthMagazineCategoryRepository.UpdateAsync(healthMgazineCategory, cancellationToken);
 
         return new SuccessResult(Messages.SuccessfullyDone);
 

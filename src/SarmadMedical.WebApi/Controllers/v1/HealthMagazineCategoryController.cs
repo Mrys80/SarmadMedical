@@ -6,19 +6,15 @@ using SarmadMedical.WebFramework.Api;
 namespace SarmadMedical.WebApi.Controllers.v1;
 
 [ApiVersion("1")]
-public class HealthMagazineCategoryController : BaseController
+public class HealthMagazineCategoryController(
+    IHttpContextAccessor httpContextAccessor,
+    IHealthMagazineCategoryService healthMagazineCategoryService)
+    : BaseController(httpContextAccessor)
 {
-    private readonly IHealthMagazineCategoryService _healthMagazineCategoryService;
-
-    public HealthMagazineCategoryController(IHttpContextAccessor httpContextAccessor, IHealthMagazineCategoryService healthMagazineCategoryService) : base(httpContextAccessor)
-    {
-        _healthMagazineCategoryService = healthMagazineCategoryService;
-    }
-
     [HttpPost("[action]")]
     public async Task<IActionResult> AddHealthMagazineCategory([FromBody] HealthMagazineCategoryAddDto healthMagazineCategoryAddDto, CancellationToken cancellationToken)
     {
-        var result = await _healthMagazineCategoryService.AddHealthMagazineCategory(healthMagazineCategoryAddDto, CurrentUser, cancellationToken);
+        var result = await healthMagazineCategoryService.AddHealthMagazineCategory(healthMagazineCategoryAddDto, CurrentUser, cancellationToken);
 
         if (!result.IsSuccess)
             return BadRequest(result);
@@ -29,7 +25,7 @@ public class HealthMagazineCategoryController : BaseController
     [HttpPut("[action]")]
     public async Task<IActionResult> UpdateHealthMagazineCategory([FromBody] HealthMagazineCategoryUpdateDto healthMagazineCategoryUpdateDto, CancellationToken cancellationToken)
     {
-        var result = await _healthMagazineCategoryService.UpdateHealthMagazineCategory(healthMagazineCategoryUpdateDto, cancellationToken);
+        var result = await healthMagazineCategoryService.UpdateHealthMagazineCategory(healthMagazineCategoryUpdateDto, cancellationToken);
 
         if (!result.IsSuccess)
             return BadRequest(result);
@@ -40,7 +36,7 @@ public class HealthMagazineCategoryController : BaseController
     [HttpGet("[action]")]
     public async Task<IActionResult> GetAllHealthMagazineCategories([FromBody] HealthMagazineCategoryGetDto healthMagazineCategoryGetDto, CancellationToken cancellationToken)
     {
-        var result = await _healthMagazineCategoryService.GetAllHealthMagazineCategories(healthMagazineCategoryGetDto, cancellationToken);
+        var result = await healthMagazineCategoryService.GetAllHealthMagazineCategories(healthMagazineCategoryGetDto, cancellationToken);
 
         if (!result.IsSuccess)
             return BadRequest(result);
@@ -51,7 +47,7 @@ public class HealthMagazineCategoryController : BaseController
     [HttpDelete("[action]/{id}")]
     public async Task<IActionResult> DeleteHealthMagazineCategory(int id, CancellationToken cancellationToken)
     {
-        var result = await _healthMagazineCategoryService.DeleteHealthMagazineCategory(id, cancellationToken);
+        var result = await healthMagazineCategoryService.DeleteHealthMagazineCategory(id, cancellationToken);
 
         if (!result.IsSuccess)
             return BadRequest(result);
