@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Microsoft.EntityFrameworkCore;
 using SarmadMedical.Common.Abstracts;
 using SarmadMedical.Common.Utilities.Enums;
 using SarmadMedical.Common.Utilities.Results;
@@ -10,7 +11,8 @@ using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRepository): IHealthMagazineService, IScopedDependency
+public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRepository)
+    : IHealthMagazineService, IScopedDependency
 {
     public async Task<DataResult<HealthMagazineDto>> AddHealthMagazine(HealthMagazineAddDto healthMagazineAddDto,
         CurrentUserDto currentUser,
@@ -63,14 +65,19 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
     public async Task<ListResult<List<HealthMagazinesDto>>> GetAllHealthMagazines(
         HealthMagazineGetDto healthMagazineGetDto, CancellationToken cancellationToken)
     {
-        var healthMagazines = await healthMagazineRepository.GetListAsync(
-            hm =>
-                hm.IsDeleted == false &&
-                hm.HealthMagazineCategoryId == healthMagazineGetDto.CategoryId,
-            healthMagazineGetDto.Offset,
-            healthMagazineGetDto.Limit,
-            cancellationToken
-        );
+        var query = healthMagazineRepository.TableNoTracking
+            .Where(hb => hb.IsDeleted == false && hb.HealthMagazineCategoryId == healthMagazineGetDto.CategoryId);
+
+        if (!string.IsNullOrEmpty(healthMagazineGetDto.Search))
+        {
+            query = query.Where(hb =>
+                hb.Title.Contains(healthMagazineGetDto.Search));
+        }
+
+        query = query.Skip(healthMagazineGetDto.Offset).Take(healthMagazineGetDto.Limit);
+
+
+        var healthMagazines = await query.ToListAsync(cancellationToken);
 
         var hmDtos = healthMagazines.Adapt<List<HealthMagazinesDto>>();
 
