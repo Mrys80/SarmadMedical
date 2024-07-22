@@ -65,9 +65,8 @@ public class HealthBankService(IRepository<HealthBank> healthBankRepository) : I
     public async Task<ListResult<List<HealthBankDto>>> GetAllHealthBanks(HealthBankGetDto healthBankGetDto, CancellationToken cancellationToken)
     {
         
-        
         var query = healthBankRepository.TableNoTracking
-            .Where(hb => hb.IsDeleted == false && hb.HealthBankCategoryId == healthBankGetDto.CategoryId);
+            .Where(hb => hb.IsDeleted == false && hb.HealthBankCategoryId == healthBankGetDto.CategoryId );
 
         if (!string.IsNullOrEmpty(healthBankGetDto.Search))
         {

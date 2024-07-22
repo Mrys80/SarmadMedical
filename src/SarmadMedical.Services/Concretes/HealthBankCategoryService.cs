@@ -41,7 +41,8 @@ public class HealthBankCategoryService(IRepository<HealthBankCategory> healthBan
         var healthBankCategory = await healthBankCategoryRepository.GetAsync(
             hbm =>
                 hbm.Id == healthBankCategoryUpdateDto.Id &&
-                hbm.IsDeleted == false
+                hbm.IsDeleted == false,
+            cancellationToken
         );
 
         healthBankCategory.Title = healthBankCategoryUpdateDto.Title;
@@ -63,7 +64,7 @@ public class HealthBankCategoryService(IRepository<HealthBankCategory> healthBan
         
         var hbcDtos = healthBankCategories.Adapt<List<HealthBankCategoryDto>>();
 
-        return new SuccessListResult<List<HealthBankCategoryDto>>(hbcDtos);
+        return new SuccessListResult<List<HealthBankCategoryDto>>(hbcDtos); 
     }
 
     public async Task<Result> DeleteHealthBankCategory(int id, CancellationToken cancellationToken)
