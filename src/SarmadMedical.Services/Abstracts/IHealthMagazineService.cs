@@ -1,9 +1,6 @@
 ﻿using SarmadMedical.Common.Entities.Dto;
 using SarmadMedical.Entities.Dto.HealthMgazine;
 using SarmadMedical.Common.Utilities.Results;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
 using SarmadMedical.Entities.Dto;
 
 namespace SarmadMedical.Services.Abstracts

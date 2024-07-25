@@ -8,5 +8,5 @@ public class HealthMagazineCategory:BaseEntity
     
     public string Title { get; set; }
     
-    public int ImageId { get; set; }
+    public string? ImageId { get; set; }
 }

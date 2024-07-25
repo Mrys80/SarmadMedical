@@ -4,7 +4,7 @@ namespace SarmadMedical.Entities.Dto.HealthMgazine;
 
 public class HealthMagazineAddDto : IDto
 {
-    public int ImageId { get; set; }
+    public string? ImageId { get; set; }
     
     public int HealthMagazineCategoryId { get; set; }
 
