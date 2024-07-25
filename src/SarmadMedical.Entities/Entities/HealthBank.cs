@@ -24,5 +24,5 @@ public class HealthBank : BaseEntity
 
     public string latitude { get; set; }
 
-    public string ImageId { get; set; }
+    public string? ImageId { get; set; }
 }

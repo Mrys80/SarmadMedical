@@ -10,5 +10,5 @@ public class HealthBankDto : IDto
     
     public string Address { get; set; }
     
-    public string ImageId { get; set; }
+    public string? ImageId { get; set; }
 }

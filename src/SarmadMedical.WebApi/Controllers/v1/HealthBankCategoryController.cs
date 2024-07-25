@@ -20,7 +20,7 @@ public class HealthBankCategoryController(
             return BadRequest(result);
 
         return Ok(result);
-    }
+    }   
 
     [HttpPut("[action]")]
     public async Task<IActionResult> UpdateHealthBankCategory([FromBody] HealthBankCategoryUpdateDto healthBankCategoryUpdateDto, CancellationToken cancellationToken)

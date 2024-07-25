@@ -18,5 +18,5 @@ public class HealthBankAddDto : IDto
     
     public string latitude { get; set; }
     
-    public string ImageId { get; set; }
+    public string? ImageId { get; set; }
 }

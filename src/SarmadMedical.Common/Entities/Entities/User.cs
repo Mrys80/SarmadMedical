@@ -6,6 +6,8 @@ public class User : BaseEntity
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
     
+    public string? FatherName { get; set; }
+    
     public string? NationalCode { get; set; }
     public string PhoneNumber { get; set; }
     
@@ -15,5 +17,14 @@ public class User : BaseEntity
     
     public string? Credit { get; set; }
     
+    public string? Email { get; set; }
+    
+    public bool IsDeaf { get; set; }
+    
+    public bool IsVisuallyImpaired { get; set; }
+    
+    public string? ImageProfileId { get; set; }
+
+    public int? CardNumber { get; set; }
     public string? FcmToken { get; set; }
 }
