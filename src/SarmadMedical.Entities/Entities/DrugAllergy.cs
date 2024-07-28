@@ -1,0 +1,10 @@
+using SarmadMedical.Common.Entities.Entities;
+
+namespace SarmadMedical.Entities.Entities;
+
+public class DrugAllergy : BaseEntity
+{
+    public int Id { get; set; }
+    
+    public string Tilte { get; set; }
+}
