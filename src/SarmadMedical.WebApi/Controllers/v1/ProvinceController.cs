@@ -21,7 +21,7 @@ public class ProvinceController(
         return Ok(result);
     }
     
-    [HttpGet("[action]/{id}")]
+    [HttpGet("[action]/{provinceId:int}")]
     public async Task<IActionResult> GetAllCities(int provinceId,CancellationToken cancellationToken)
     {
         var result = await cityService.GetAllCities(provinceId,cancellationToken);

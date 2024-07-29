@@ -44,7 +44,7 @@ public class HealthMagazineCategoryController(
         return Ok(result);
     }
 
-    [HttpDelete("[action]/{id}")]
+    [HttpDelete("[action]/{id:int}")]
     public async Task<IActionResult> DeleteHealthMagazineCategory(int id, CancellationToken cancellationToken)
     {
         var result = await healthMagazineCategoryService.DeleteHealthMagazineCategory(id, cancellationToken);

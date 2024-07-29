@@ -42,7 +42,7 @@ public class UserMedicalRecordController(IHttpContextAccessor httpContextAccesso
         return Ok(result);
     }
 
-    [HttpGet("[action]/{id}")]
+    [HttpGet("[action]/{id:int}")]
     public async Task<IActionResult> GetUserMedicalRecordByUserId(int id, CancellationToken cancellationToken)
     {
         var result = await userMedicalRecordService.GetUserMedicalRecordByUserId(id, cancellationToken);
@@ -53,7 +53,7 @@ public class UserMedicalRecordController(IHttpContextAccessor httpContextAccesso
         return Ok(result);
     }
 
-    [HttpDelete("[action]/{id}")]
+    [HttpDelete("[action]/{id:int}")]
     public async Task<IActionResult> DeleteUserMedicalRecord(int id, CancellationToken cancellationToken)
     {
         var result = await userMedicalRecordService.DeleteUserMedicalRecord(id, cancellationToken);

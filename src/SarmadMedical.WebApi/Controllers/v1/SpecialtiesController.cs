@@ -45,7 +45,7 @@ namespace SarmadMedical.WebApi.Controllers.v1
             return Ok(result);
         }
 
-        [HttpDelete("[action]/{id}")]
+        [HttpDelete("[action]/{id:int}")]
         public async Task<IActionResult> DeleteSpecialties(int id, CancellationToken cancellationToken)
         {
             var result = await specialtiesService.DeleteSpecialties(id, CurrentUser, cancellationToken);

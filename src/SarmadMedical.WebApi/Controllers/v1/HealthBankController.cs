@@ -41,7 +41,7 @@ public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHea
         return Ok(result);
     }
     
-    [HttpGet("[action]/{id}")]
+    [HttpGet("[action]/{id:int}")]
     public async Task<IActionResult> GetHealthBankById(int id, CancellationToken cancellationToken)
     {
         var result = await healthBankService.GetHealthBankById(id, cancellationToken);
@@ -52,7 +52,7 @@ public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHea
         return Ok(result);
     }
     
-    [HttpDelete("[action]/{id}")]
+    [HttpDelete("[action]/{id:int}")]
     public async Task<IActionResult> DeleteHealthBank(int id, CancellationToken cancellationToken)
     {
         var result = await healthBankService.DeleteHealthBank(id, CurrentUser, cancellationToken);

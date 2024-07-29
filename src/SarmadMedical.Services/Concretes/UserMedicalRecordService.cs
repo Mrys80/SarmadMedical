@@ -112,7 +112,7 @@ public class UserMedicalRecordService(
             Diseasese = dDtos
         };
 
-        return new SuccessDataResult<UserMedicalRecordDto>(userMedicalRecordDto);
+         return new SuccessDataResult<UserMedicalRecordDto>(userMedicalRecordDto);
     }
 
     public async Task<DataResult<UserMedicalRecordDto>> GetUserMedicalRecordByUserId(int id,

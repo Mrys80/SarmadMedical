@@ -44,7 +44,7 @@ public class DrugAllergyController(IHttpContextAccessor httpContextAccessor, IDr
         return Ok(result);
     }
 
-    [HttpDelete("[action]/{id}")]
+    [HttpDelete("[action]/{id:int}")]
     public async Task<IActionResult> DeleteDrugAllergy(int id, CancellationToken cancellationToken)
     {
         var result = await drugAllergyService.DeleteDrugAllergy(id, cancellationToken);

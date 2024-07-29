@@ -44,7 +44,7 @@ namespace SarmadMedical.WebApi.Controllers.v1
             return Ok(result);
         }
 
-        [HttpGet("[action]/{id}")]
+        [HttpGet("[action]/{id:int}")]
         public async Task<IActionResult> GetHealthMagazineById(int id, CancellationToken cancellationToken)
         {
             var result = await healthMagazineService.GetHealthMagazineById(id, cancellationToken);
@@ -55,7 +55,7 @@ namespace SarmadMedical.WebApi.Controllers.v1
             return Ok(result);
         }
 
-        [HttpDelete("[action]/{id}")]
+        [HttpDelete("[action]/{id:int}")]
         public async Task<IActionResult> DeleteHealthMagazine(int id, CancellationToken cancellationToken)
         {
             var result = await healthMagazineService.DeleteHealthMagazine(id, CurrentUser, cancellationToken);
