@@ -11,6 +11,10 @@ public class User : BaseEntity
     public string? NationalCode { get; set; }
     public string PhoneNumber { get; set; }
     
+    public int ProvinceId { get; set; }
+
+    public int CityId { get; set; }
+    
     public string? Gender { get; set; }
     
     public string? BirthDate { get; set; }
