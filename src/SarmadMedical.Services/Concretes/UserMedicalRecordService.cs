@@ -127,16 +127,16 @@ public class UserMedicalRecordService(
         var foodAllergyIds = !string.IsNullOrEmpty(userMedicalRecord.FoodAllergyId)
             ? userMedicalRecord.FoodAllergyId.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse)
                 .ToList()
-            : new List<int>();
+            : [];
 
         var drugAllergyIds = !string.IsNullOrEmpty(userMedicalRecord.DrugAllergyId)
             ? userMedicalRecord.DrugAllergyId.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse)
                 .ToList()
-            : new List<int>();
+            : [];
 
         var diseaseIds = !string.IsNullOrEmpty(userMedicalRecord.DiseaseId)
             ? userMedicalRecord.DiseaseId.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList()
-            : new List<int>();
+            : [];
 
         var foodAllergies = await foodAllergyRepository.GetListAsync(fa => foodAllergyIds.Contains(fa.Id),
             cancellationToken: cancellationToken);
