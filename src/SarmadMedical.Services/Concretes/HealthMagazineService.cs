@@ -92,9 +92,7 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
                 hm.IsDeleted == false,
             cancellationToken
         );
-
-        await healthMagazineRepository.UpdateAsync(healthMagazine, cancellationToken);
-
+        
         var hmDto = healthMagazine.Adapt<HealthMagazineDto>();
 
         return new SuccessDataResult<HealthMagazineDto>(hmDto);

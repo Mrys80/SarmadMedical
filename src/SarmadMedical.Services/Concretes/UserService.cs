@@ -94,9 +94,7 @@ public class UserService (IRepository<User> userRepository) : IUserService, ISco
                 u.IsDeleted == false,
             cancellationToken
         );
-
-        await userRepository.UpdateAsync(user, cancellationToken);
-
+        
         var userDto = user.Adapt<UserDto>();
 
         return new SuccessDataResult<UserDto>(userDto);

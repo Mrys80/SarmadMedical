@@ -103,9 +103,7 @@ public class HealthBankService(IRepository<HealthBank> healthBankRepository) : I
                 hb.IsDeleted == false,
             cancellationToken
         );
-
-        await healthBankRepository.UpdateAsync(healthBank, cancellationToken);
-
+        
         var hbDto = healthBank.Adapt<HealthBankCompleteDto>();
 
         return new SuccessDataResult<HealthBankCompleteDto>(hbDto);

@@ -64,9 +64,7 @@ public class AddressService(IRepository<Address> addressRepository) : IAddressSe
                 a.IsDeleted == false,
             cancellationToken
         );
-
-        await addressRepository.UpdateAsync(address, cancellationToken);
-
+        
         var addressDto = address.Adapt<AddressDto>();
 
         return new SuccessDataResult<AddressDto>(addressDto);
