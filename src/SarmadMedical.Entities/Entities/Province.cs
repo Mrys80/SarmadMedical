@@ -4,7 +4,6 @@ namespace SarmadMedical.Entities.Entities;
 
 public class Province : BaseEntity
 {
-    public int Id { get; set; }
     
-    public string ProvinceName { get; set; }
+    public required string ProvinceName { get; set; }
 }

@@ -24,7 +24,7 @@ public class HealthBankService(IRepository<HealthBank> healthBankRepository) : I
             ImageId = healthBankAddDto.ImageId,
             PhoneNumber = healthBankAddDto.PhoneNumber,
             HealthBankCategoryId = healthBankAddDto.HealthBankCategoryId,
-            latitude = healthBankAddDto.latitude,
+            Latitude = healthBankAddDto.latitude,
             Longitude = healthBankAddDto.Longitude,
             RegUserId = currentUser.UserId,
             RegDate = DateTime.Now,
@@ -50,7 +50,7 @@ public class HealthBankService(IRepository<HealthBank> healthBankRepository) : I
         healthBank.Description = healthBankUpdateDto.Description;
         healthBank.Title = healthBankUpdateDto.Title;
         healthBank.PhoneNumber = healthBankUpdateDto.PhoneNumber;
-        healthBank.latitude = healthBankUpdateDto.latitude;
+        healthBank.Latitude = healthBankUpdateDto.latitude;
         healthBank.Longitude = healthBankUpdateDto.Longitude;
         healthBank.HealthBankCategoryId = healthBankUpdateDto.HealthBankCategoryId;
         healthBank.ImageId = healthBankUpdateDto.ImageId;

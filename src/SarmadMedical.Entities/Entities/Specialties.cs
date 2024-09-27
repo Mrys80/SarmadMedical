@@ -4,9 +4,8 @@ namespace SarmadMedical.Entities.Entities;
 
 public class Specialties : BaseEntity
 {
-    public int Id { get; set; }
     
-    public string ImageId { get; set; }
+    public required string ImageId { get; set; }
 
-    public string Title { get; set; }
+    public required string Title { get; set; }
 }

@@ -34,7 +34,7 @@ public class MedicalInfoService(
             {
                 VoiceCalls = medicalInfoAddDto.ConsultingPlans.VoiceCalls,
                 VideoCall = medicalInfoAddDto.ConsultingPlans.VideoCall,
-                SMSConversation = medicalInfoAddDto.ConsultingPlans.SMSConversation,
+                SmsConversation = medicalInfoAddDto.ConsultingPlans.SMSConversation,
             };
 
             await consultingPlansRepository.AddAsync(consultingPlans, cancellationToken);
@@ -47,7 +47,7 @@ public class MedicalInfoService(
                 ClinicAddress = medicalInfoAddDto.ClinicAddress,
                 ClinicPhoneNumber = medicalInfoAddDto.ClinicPhoneNumber,
                 ConsultingPlansId = consultingPlans.Id,
-                ImageCilinic = medicalInfoAddDto.ImageCilinic,
+                ImageClinic = medicalInfoAddDto.ImageCilinic,
                 Instagram = medicalInfoAddDto.Instagram,
                 MedicalSystemCode = medicalInfoAddDto.MedicalSystemCode,
                 SpecialityId = medicalInfoAddDto.SpecialityId,
@@ -68,7 +68,7 @@ public class MedicalInfoService(
 
             consultingPlans.VideoCall = medicalInfoAddDto.ConsultingPlans.VoiceCalls;
             consultingPlans.VoiceCalls = medicalInfoAddDto.ConsultingPlans.VideoCall;
-            consultingPlans.SMSConversation = medicalInfoAddDto.ConsultingPlans.SMSConversation;
+            consultingPlans.SmsConversation = medicalInfoAddDto.ConsultingPlans.SMSConversation;
 
             await consultingPlansRepository.UpdateAsync(consultingPlans, cancellationToken);
 
@@ -77,7 +77,7 @@ public class MedicalInfoService(
             userMedicalInfo.ClinicAddress = medicalInfoAddDto.ClinicAddress;
             userMedicalInfo.ClinicPhoneNumber = medicalInfoAddDto.ClinicPhoneNumber;
             userMedicalInfo.ConsultingPlansId = consultingPlans.Id;
-            userMedicalInfo.ImageCilinic = medicalInfoAddDto.ImageCilinic;
+            userMedicalInfo.ImageClinic = medicalInfoAddDto.ImageCilinic;
             userMedicalInfo.Instagram = medicalInfoAddDto.Instagram;
             userMedicalInfo.MedicalSystemCode = medicalInfoAddDto.MedicalSystemCode;
             userMedicalInfo.SpecialityId = medicalInfoAddDto.SpecialityId;
@@ -124,9 +124,9 @@ public class MedicalInfoService(
                     Id = consultingPlans.Id,
                     VideoCall = consultingPlans.VideoCall,
                     VoiceCalls = consultingPlans.VoiceCalls,
-                    SMSConversation = consultingPlans.SMSConversation
+                    SMSConversation = consultingPlans.SmsConversation
                 },
-                ImageCilinic = medicalInfo.ImageCilinic,
+                ImageCilinic = medicalInfo.ImageClinic,
                 Instagram = medicalInfo.Instagram,
                 MedicalSystemCode = medicalInfo.MedicalSystemCode,
                 Speciality = speciality.Title,

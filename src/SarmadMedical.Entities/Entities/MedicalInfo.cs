@@ -4,7 +4,6 @@ namespace SarmadMedical.Entities.Entities;
 
 public class MedicalInfo : BaseEntity
 {
-    public int Id { get; set; }
 
     public int UserId { get; set; }
 
@@ -18,15 +17,15 @@ public class MedicalInfo : BaseEntity
     
     public int? SpecialityTypeId { get; set; }
 
-    public string MedicalSystemCode { get; set; }
+    public required string MedicalSystemCode { get; set; }
 
     public string? Biography { get; set; }
 
-    public string ClinicAddress { get; set; }
+    public required string ClinicAddress { get; set; }
 
-    public string ClinicPhoneNumber { get; set; }
+    public required string ClinicPhoneNumber { get; set; }
 
     public string? Instagram { get; set; }
 
-    public string? ImageCilinic { get; set; }
+    public string? ImageClinic { get; set; }
 }

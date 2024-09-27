@@ -18,7 +18,7 @@ public class AddressService(IRepository<Address> addressRepository) : IAddressSe
         var address = new Address
         {
             Text = addressAddDto.Text,
-            latitude = addressAddDto.latitude,
+            Latitude = addressAddDto.latitude,
             Longitude = addressAddDto.Longitude,
             PostalCode = addressAddDto.PostalCode,
             RegDate = DateTime.Now,
@@ -43,7 +43,7 @@ public class AddressService(IRepository<Address> addressRepository) : IAddressSe
             cancellationToken);
 
         address.Id = addressUpdateDto.Id;
-        address.latitude = addressUpdateDto.latitude;
+        address.Latitude = addressUpdateDto.latitude;
         address.Longitude = addressUpdateDto.Longitude;
         address.Text = addressUpdateDto.Text;
         address.PostalCode = addressUpdateDto.PostalCode;

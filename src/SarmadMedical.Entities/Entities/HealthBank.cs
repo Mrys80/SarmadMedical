@@ -4,9 +4,7 @@ namespace SarmadMedical.Entities.Entities;
 
 public class HealthBank : BaseEntity
 {
-    public int Id { get; set; }
-
-    public string Title { get; set; }
+    public required string Title { get; set; }
 
     public string Description { get; set; }
 
@@ -16,13 +14,13 @@ public class HealthBank : BaseEntity
 
     public int HealthBankCategoryId { get; set; }
 
-    public string Address { get; set; }
+    public required string Address { get; set; }
 
-    public string PhoneNumber { get; set; }
+    public required string PhoneNumber { get; set; }
 
-    public string Longitude { get; set; }
+    public required string Longitude { get; set; }
 
-    public string latitude { get; set; }
+    public required string Latitude { get; set; }
 
     public string? ImageId { get; set; }
 }
