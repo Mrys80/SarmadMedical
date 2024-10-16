@@ -2,10 +2,9 @@
 
 namespace SarmadMedical.Entities.Entities;
 
-public class Experiment:BaseEntity
+public class ServiceType:BaseEntity
 {
-    public required int ExperimentCategoryId { get; set; }
     public required string Title { get; set; }
-    public string? Image { get; set; }
+    public required bool HasSub { get; set; }
 
 }
