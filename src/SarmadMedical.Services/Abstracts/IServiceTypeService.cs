@@ -10,7 +10,7 @@ public interface IServiceTypeService
     Task<DataResult<ServiceTypeDto>> AddServiceType(ServiceTypeAddUpdateDto addUpdateDto, CurrentUserDto currentUser,
         CancellationToken cancellationToken);
 
-    Task<DataResult<ServiceTypeDto>> UpdateServiceType(ServiceTypeAddUpdateDto addUpdateDto,
+    Task<DataResult<ServiceTypeDto>> UpdateServiceType(int id,ServiceTypeAddUpdateDto addUpdateDto,
         CancellationToken cancellationToken);
 
     Task<ListResult<List<ServiceTypeDto>>> GetAllServiceType(

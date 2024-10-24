@@ -10,7 +10,7 @@ public interface IServiceCategoryService
         ServiceCategoryAddUpdateDto addUpdateDto, CurrentUserDto currentUser,
         CancellationToken cancellationToken);
 
-    Task<DataResult<ServiceCategoryDto>> UpdateServiceCategory(ServiceCategoryAddUpdateDto addUpdateDto,
+    Task<DataResult<ServiceCategoryDto>> UpdateServiceCategory(int id,ServiceCategoryAddUpdateDto addUpdateDto,
         CancellationToken cancellationToken);
 
     Task<ListResult<List<ServiceCategoryDto>>> GetAllServiceCategories(int serviceTypeId,

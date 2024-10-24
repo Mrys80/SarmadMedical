@@ -11,10 +11,10 @@ public interface IServiceService
         ServiceAddUpdateDto addUpdateDto, CurrentUserDto currentUser,
         CancellationToken cancellationToken);
 
-    Task<DataResult<ServiceDto>> UpdateService(ServiceAddUpdateDto addUpdateDto,
+    Task<DataResult<ServiceDto>> UpdateService(int id,ServiceAddUpdateDto addUpdateDto,
         CancellationToken cancellationToken);
 
-    Task<ListResult<List<ServiceDto>>> GetAllService(int id,
+    Task<ListResult<List<ServiceDto>>> GetAllService(int? categoryId,int serviceId,
         CancellationToken cancellationToken);
 
     Task<IResult> DeleteService(int serviceId,
