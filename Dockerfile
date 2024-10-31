@@ -22,4 +22,4 @@ COPY --from=build /app/publish .
 RUN rm -rf /etc/localtime
 RUN ln -s /usr/share/zoneinfo/Asia/Tehran /etc/localtime
 
-ENTRYPOINT ["dotnet","SarmadMedical.WebApi.dll","--urls=http://0.0.0.0:82"]
+ENTRYPOINT ["dotnet","SarmadMedical.WebApi.dll","--urls=http://0.0.0.0:96"]
