@@ -4,9 +4,9 @@ namespace SarmadMedical.Entities.Entities;
 
 public class OrderDetail : BaseEntity
 {
-    public required string OrderId { get; set; }
-    public required string PlateNumber { get; set; }
-    public required string DoctorFullname { get; set; }
-    public required int OriginAddressId { get; set; }
-    public required int DestinationAddressId { get; set; }
+    public required int OrderId { get; set; }
+    public string? PlateNumber { get; set; }
+    public string? DoctorFullname { get; set; }
+    public int? OriginAddressId { get; set; }
+    public int? DestinationAddressId { get; set; }
 }

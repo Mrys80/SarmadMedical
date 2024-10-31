@@ -8,4 +8,6 @@ public class OrderAddDto:IDto
     public required int ServiceTypeId { get; set; }
     public required int? ServiceCategoryId { get; set; }
     public required int ServiceId { get; set; }
+    public required int? OriginAddressId { get; set; }
+    public required int? DestinationAddressId { get; set; }
 }
