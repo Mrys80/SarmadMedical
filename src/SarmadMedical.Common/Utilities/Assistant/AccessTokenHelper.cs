@@ -24,7 +24,6 @@ public class AccessTokenHelper
     {
         return new CurrentUser
         {
-            Username = GetClaim(httpContext, ClaimTypes.Name),
             Id = Convert.ToInt32(GetClaim(httpContext, ClaimTypes.NameIdentifier)),
             SessionId = GetClaim(httpContext, Constants.Constants.SessionId)
         };

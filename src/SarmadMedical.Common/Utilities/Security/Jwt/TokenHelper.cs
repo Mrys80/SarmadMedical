@@ -57,7 +57,6 @@ namespace SarmadMedical.Common.Utilities.Security.Jwt
         private IEnumerable<Claim> SetClaim(User user, IEnumerable<RoleDto> roles, string sessionId)
         {
             List<Claim> claims = new();
-            claims.AddUsername(user.Username);
             claims.AddSessionId(sessionId);
             claims.AddNameIdentifier(user.Id.ToString());
             claims.AddRoles(roles.Select(o => o.Title).ToArray());

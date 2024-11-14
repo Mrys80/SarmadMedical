@@ -32,7 +32,7 @@ public class SessionValidatorAttribute : ActionFilterAttribute
 
     private async Task<bool> IsEnable(CurrentUser currentUser)
     {
-        var user = await _userRepository.GetAsync(x => x.Username == currentUser.Username && x.IsDeleted == false);
+        var user = await _userRepository.GetAsync(x => x.Id == currentUser.Id && x.IsDeleted == false);
         return user != null ;
     }
 
