@@ -19,9 +19,8 @@ public class BaseController : BaseSimpleController
     {
         var claims = httpContextAccessor.HttpContext.User.Identity as ClaimsIdentity;
         var userId = claims.FindFirst(ClaimTypes.NameIdentifier).Value.ToInt();
-        var username = claims.FindFirst(ClaimTypes.Name).Value;
         var role = claims.FindFirst(ClaimTypes.Role).Value;
         var sessionId = claims.FindFirst(Constants.SessionId).Value;
-        CurrentUser = new CurrentUserDto { UserId = userId, Username = username, Role = role, SessionId = sessionId};
+        CurrentUser = new CurrentUserDto { UserId = userId,  Role = role, SessionId = sessionId};
     }
 }
