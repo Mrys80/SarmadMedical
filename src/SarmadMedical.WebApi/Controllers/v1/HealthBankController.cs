@@ -6,10 +6,12 @@ using SarmadMedical.WebFramework.Api;
 namespace SarmadMedical.WebApi.Controllers.v1;
 
 [ApiVersion("1")]
-public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHealthBankService healthBankService) : BaseController (httpContextAccessor)
+public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHealthBankService healthBankService)
+    : BaseController(httpContextAccessor)
 {
     [HttpPost("[action]")]
-    public async Task<IActionResult> AddHealthBank([FromBody] HealthBankAddDto healthBankAddDto, CancellationToken cancellationToken)
+    public async Task<IActionResult> AddHealthBank([FromBody] HealthBankAddDto healthBankAddDto,
+        CancellationToken cancellationToken)
     {
         var result = await healthBankService.AddHealthBank(healthBankAddDto, CurrentUser, cancellationToken);
 
@@ -18,9 +20,10 @@ public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHea
 
         return Ok(result);
     }
-    
+
     [HttpPut("[action]")]
-    public async Task<IActionResult> UpdateHealthBank([FromBody] HealthBankUpdateDto healthBankUpdateDto, CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdateHealthBank([FromBody] HealthBankUpdateDto healthBankUpdateDto,
+        CancellationToken cancellationToken)
     {
         var result = await healthBankService.UpdateHealthBank(healthBankUpdateDto, CurrentUser, cancellationToken);
 
@@ -29,9 +32,10 @@ public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHea
 
         return Ok(result);
     }
-    
+
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAllHealthBanks(HealthBankGetDto healthBankGetDto, CancellationToken cancellationToken)
+    public async Task<IActionResult> GetAllHealthBanks(HealthBankGetDto healthBankGetDto,
+        CancellationToken cancellationToken)
     {
         var result = await healthBankService.GetAllHealthBanks(healthBankGetDto, cancellationToken);
 
@@ -40,7 +44,7 @@ public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHea
 
         return Ok(result);
     }
-    
+
     [HttpGet("[action]/{id:int}")]
     public async Task<IActionResult> GetHealthBankById(int id, CancellationToken cancellationToken)
     {
@@ -51,7 +55,19 @@ public class HealthBankController(IHttpContextAccessor httpContextAccessor, IHea
 
         return Ok(result);
     }
-    
+
+    [HttpGet("[action]")]
+    public async Task<IActionResult> GetHealthBankCategorySummaries(CancellationToken cancellationToken)
+    {
+        var result = await healthBankService.GetHealthBankCategorySummaries(cancellationToken);
+
+        if (!result.IsSuccess)
+            return BadRequest(result);
+
+        return Ok(result);
+    }
+
+
     [HttpDelete("[action]/{id:int}")]
     public async Task<IActionResult> DeleteHealthBank(int id, CancellationToken cancellationToken)
     {

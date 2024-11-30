@@ -14,6 +14,9 @@ public interface IHealthBankService
     Task<ListResult<List<HealthBankDto>>> GetAllHealthBanks(HealthBankGetDto healthBankGetDto,CancellationToken cancellationToken);
     
     Task<DataResult<HealthBankCompleteDto>> GetHealthBankById(int id, CancellationToken cancellationToken);
-        
+
+    Task<ListResult<List<HealthBankCategorySummaryDto>>> GetHealthBankCategorySummaries(
+        CancellationToken cancellationToken);
+    
     Task<Result> DeleteHealthBank(int id,CurrentUserDto currentUser,CancellationToken cancellationToken);
 }
