@@ -12,9 +12,11 @@ namespace SarmadMedical.WebApi.Controllers.v1
         : BaseController(httpContextAccessor)
     {
         [HttpPost("[action]")]
-        public async Task<IActionResult> AddHealthMagazine([FromBody] HealthMagazineAddDto healthMagazineAddDto, CancellationToken cancellationToken)
+        public async Task<IActionResult> AddHealthMagazine([FromBody] HealthMagazineAddDto healthMagazineAddDto,
+            CancellationToken cancellationToken)
         {
-            var result = await healthMagazineService.AddHealthMagazine(healthMagazineAddDto, CurrentUser, cancellationToken);
+            var result =
+                await healthMagazineService.AddHealthMagazine(healthMagazineAddDto, CurrentUser, cancellationToken);
 
             if (!result.IsSuccess)
                 return BadRequest(result);
@@ -23,9 +25,12 @@ namespace SarmadMedical.WebApi.Controllers.v1
         }
 
         [HttpPut("[action]")]
-        public async Task<IActionResult> UpdateHealthMagazine([FromBody] HealthMagazineUpdateDto healthMagazineUpdateDto, CancellationToken cancellationToken)
+        public async Task<IActionResult> UpdateHealthMagazine(
+            [FromBody] HealthMagazineUpdateDto healthMagazineUpdateDto, CancellationToken cancellationToken)
         {
-            var result = await healthMagazineService.UpdateHealthMagazine(healthMagazineUpdateDto, CurrentUser, cancellationToken);
+            var result =
+                await healthMagazineService.UpdateHealthMagazine(healthMagazineUpdateDto, CurrentUser,
+                    cancellationToken);
 
             if (!result.IsSuccess)
                 return BadRequest(result);
@@ -34,7 +39,8 @@ namespace SarmadMedical.WebApi.Controllers.v1
         }
 
         [HttpGet("[action]")]
-        public async Task<IActionResult> GetAllHealthMagazines(HealthMagazineGetDto healthMagazineGetDto, CancellationToken cancellationToken)
+        public async Task<IActionResult> GetAllHealthMagazines(HealthMagazineGetDto healthMagazineGetDto,
+            CancellationToken cancellationToken)
         {
             var result = await healthMagazineService.GetAllHealthMagazines(healthMagazineGetDto, cancellationToken);
 
@@ -59,6 +65,17 @@ namespace SarmadMedical.WebApi.Controllers.v1
         public async Task<IActionResult> DeleteHealthMagazine(int id, CancellationToken cancellationToken)
         {
             var result = await healthMagazineService.DeleteHealthMagazine(id, CurrentUser, cancellationToken);
+
+            if (!result.IsSuccess)
+                return BadRequest(result);
+
+            return Ok(result);
+        }
+
+        [HttpGet("[action]")]
+        public async Task<IActionResult> GetNewestHealthMag(CancellationToken cancellationToken)
+        {
+            var result = await healthMagazineService.GetNewestHealthMag(cancellationToken);
 
             if (!result.IsSuccess)
                 return BadRequest(result);

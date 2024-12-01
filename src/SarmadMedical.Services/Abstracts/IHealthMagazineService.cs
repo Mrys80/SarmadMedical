@@ -16,5 +16,8 @@ namespace SarmadMedical.Services.Abstracts
         Task<DataResult<HealthMagazineDto>> GetHealthMagazineById(int id, CancellationToken cancellationToken);
         
         Task<Result> DeleteHealthMagazine(int id, CurrentUserDto currentUser, CancellationToken cancellationToken);
+        
+        Task<ListResult<List<HealthMagazineDto>>> GetNewestHealthMag(CancellationToken cancellationToken);
+
     }
 }

@@ -114,4 +114,17 @@ public class HealthMagazineService(IRepository<HealthMagazine> healthMagazineRep
 
         return new SuccessResult(Messages.SuccessfullyDone);
     }
+
+    public async Task<ListResult<List<HealthMagazineDto>>> GetNewestHealthMag(CancellationToken cancellationToken)
+    {
+        var healthBanks = await healthMagazineRepository.TableNoTracking
+            .Where(hb => !hb.IsDeleted)
+            .OrderByDescending(hb => hb.RegDate)
+            .Take(5)
+            .ToListAsync(cancellationToken);
+        
+        var hbDtos = healthBanks.Adapt<List<HealthMagazineDto>>();
+
+        return new SuccessListResult<List<HealthMagazineDto>>(hbDtos);
+    }
 }
