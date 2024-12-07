@@ -3,6 +3,7 @@ using SarmadMedical.Entities.Dto.User;
 using SarmadMedical.Services.Abstracts;
 using SarmadMedical.WebFramework.Api;
 using SarmadMedical.Common.Entities.Dto;
+using SarmadMedical.Entities.Dto.Doctors;
 
 namespace SarmadMedical.WebApi.Controllers.v1
 {
@@ -77,5 +78,19 @@ namespace SarmadMedical.WebApi.Controllers.v1
 
             return Ok(result);
         }
+        
+        
+        [HttpGet("[action]")]
+        public async Task<IActionResult> GetAllDoctorsBySpecialityId([FromQuery] DoctorsGetDto doctorsGetDto,
+            CancellationToken cancellationToken)
+        {
+            var result = await userService.GetAllDoctorsBySpecialityId(doctorsGetDto, cancellationToken);
+
+            if (!result.IsSuccess)
+                return NotFound(result);
+
+            return Ok(result);
+        }
+
     }
 }

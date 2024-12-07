@@ -1,4 +1,5 @@
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 using SarmadMedical.Common.Abstracts;
 using SarmadMedical.Common.Entities.Dto;
 using SarmadMedical.Common.Entities.Entities;
@@ -6,14 +7,21 @@ using SarmadMedical.Common.Utilities.Enums;
 using SarmadMedical.Common.Utilities.Results;
 using SarmadMedical.Data.Abstracts;
 using SarmadMedical.Entities.Dto;
+using SarmadMedical.Entities.Dto.Doctors;
 using SarmadMedical.Entities.Dto.User;
+using SarmadMedical.Entities.Entities;
 using SarmadMedical.Services.Abstracts;
 
 namespace SarmadMedical.Services.Concretes;
 
-public class UserService (IRepository<User> userRepository) : IUserService, IScopedDependency
+public class UserService(
+    IRepository<User> userRepository,
+    IRepository<Specialties> specialitiesRepository,
+    IRepository<MedicalInfo> medicalInfoRepository
+) : IUserService, IScopedDependency
 {
-    public async Task<DataResult<UserDto>> AddUser(UserAddDto userAddDto, CurrentUserDto currentUser, CancellationToken cancellationToken)
+    public async Task<DataResult<UserDto>> AddUser(UserAddDto userAddDto, CurrentUserDto currentUser,
+        CancellationToken cancellationToken)
     {
         var user = new User
         {
@@ -42,7 +50,8 @@ public class UserService (IRepository<User> userRepository) : IUserService, ISco
         return new SuccessDataResult<UserDto>(userDto);
     }
 
-    public async Task<DataResult<UserDto>> UpdateUser(UserUpdateDto userUpdateDto, CurrentUserDto currentUser, CancellationToken cancellationToken)
+    public async Task<DataResult<UserDto>> UpdateUser(UserUpdateDto userUpdateDto, CurrentUserDto currentUser,
+        CancellationToken cancellationToken)
     {
         var user = await userRepository.GetAsync(
             u =>
@@ -66,7 +75,7 @@ public class UserService (IRepository<User> userRepository) : IUserService, ISco
         user.ImageProfileId = userUpdateDto.ImageProfileId;
         user.CardNumber = userUpdateDto.CardNumber;
 
-        await userRepository.UpdateAsync(user , cancellationToken);
+        await userRepository.UpdateAsync(user, cancellationToken);
 
         var userDto = user.Adapt<UserDto>();
 
@@ -94,17 +103,18 @@ public class UserService (IRepository<User> userRepository) : IUserService, ISco
                 u.IsDeleted == false,
             cancellationToken
         );
-        
+
         var userDto = user.Adapt<UserDto>();
 
         return new SuccessDataResult<UserDto>(userDto);
     }
 
-    public async Task<ListResult<List<UserLiteDto>>> GetAllUsers(UserGetDto userGetDto, CancellationToken cancellationToken)
+    public async Task<ListResult<List<UserLiteDto>>> GetAllUsers(UserGetDto userGetDto,
+        CancellationToken cancellationToken)
     {
         var user = await userRepository.GetListAsync(
             u =>
-                u.IsDeleted == false,cancellationToken: cancellationToken);
+                u.IsDeleted == false, cancellationToken: cancellationToken);
 
         var userDtos = user.Adapt<List<UserLiteDto>>();
 
@@ -124,5 +134,36 @@ public class UserService (IRepository<User> userRepository) : IUserService, ISco
         await userRepository.UpdateAsync(user, cancellationToken);
 
         return new SuccessResult(Messages.SuccessfullyDone);
+    }
+
+    public async Task<ListResult<List<DoctorsDto>>> GetAllDoctorsBySpecialityId(DoctorsGetDto doctorsGetDto,
+        CancellationToken cancellationToken)
+    {
+        var doctors = await (
+                from medicalInfo in medicalInfoRepository.TableNoTracking
+                join specialty in specialitiesRepository.TableNoTracking on medicalInfo.SpecialityId equals specialty.Id
+                join user in userRepository.TableNoTracking on medicalInfo.UserId equals user.Id
+                where
+                    medicalInfo.SpecialityId == doctorsGetDto.SpecialityId &&
+                    medicalInfo.IsDeleted == false &&
+                    specialty.IsDeleted == false &&
+                    user.IsDeleted == false
+                select new DoctorsDto()
+                {
+                    UserId = user.Id,
+                    FullName = user.FirstName + user.LastName,
+                    SpecialityTitle = specialty.Title,
+                    ImageId = user.ImageProfileId,
+                    Rate = 4.5,
+                    CommentsCount = 123,
+                    CountOfVisit = 210
+                }
+            )
+            .Skip(doctorsGetDto.Offset)
+            .Take(doctorsGetDto.Limit)
+            .ToListAsync(cancellationToken);
+
+
+        return new SuccessListResult<List<DoctorsDto>>(doctors);
     }
 }

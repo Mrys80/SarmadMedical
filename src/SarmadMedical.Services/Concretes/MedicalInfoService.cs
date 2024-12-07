@@ -33,8 +33,11 @@ public class MedicalInfoService(
             var consultingPlans = new ConsultingPlans
             {
                 VoiceCalls = medicalInfoAddDto.ConsultingPlans.VoiceCalls,
+                VoiceCallsPrice = medicalInfoAddDto.ConsultingPlans.VoiceCallsPrice,
                 VideoCall = medicalInfoAddDto.ConsultingPlans.VideoCall,
+                VideoCallPrice = medicalInfoAddDto.ConsultingPlans.VideoCallPrice,
                 SmsConversation = medicalInfoAddDto.ConsultingPlans.SMSConversation,
+                SmsConversationPrice = medicalInfoAddDto.ConsultingPlans.SmsConversationPrice,
             };
 
             await consultingPlansRepository.AddAsync(consultingPlans, cancellationToken);
@@ -67,8 +70,11 @@ public class MedicalInfoService(
                     cancellationToken);
 
             consultingPlans.VideoCall = medicalInfoAddDto.ConsultingPlans.VoiceCalls;
+            consultingPlans.VideoCallPrice = medicalInfoAddDto.ConsultingPlans.VoiceCallsPrice;
             consultingPlans.VoiceCalls = medicalInfoAddDto.ConsultingPlans.VideoCall;
+            consultingPlans.VoiceCallsPrice = medicalInfoAddDto.ConsultingPlans.VideoCallPrice;
             consultingPlans.SmsConversation = medicalInfoAddDto.ConsultingPlans.SMSConversation;
+            consultingPlans.SmsConversationPrice = medicalInfoAddDto.ConsultingPlans.SmsConversationPrice;
 
             await consultingPlansRepository.UpdateAsync(consultingPlans, cancellationToken);
 
@@ -123,8 +129,11 @@ public class MedicalInfoService(
                 {
                     Id = consultingPlans.Id,
                     VideoCall = consultingPlans.VideoCall,
+                    VideoCallPrice = consultingPlans.VideoCallPrice,
                     VoiceCalls = consultingPlans.VoiceCalls,
-                    SMSConversation = consultingPlans.SmsConversation
+                    VoiceCallsPrice = consultingPlans.VoiceCallsPrice,
+                    SMSConversation = consultingPlans.SmsConversation,
+                    SmsConversationPrice = consultingPlans.SmsConversationPrice
                 },
                 ImageCilinic = medicalInfo.ImageClinic,
                 Instagram = medicalInfo.Instagram,

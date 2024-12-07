@@ -2,6 +2,7 @@ using SarmadMedical.Common.Entities.Dto;
 using SarmadMedical.Common.Entities.Entities;
 using SarmadMedical.Common.Utilities.Results;
 using SarmadMedical.Entities.Dto;
+using SarmadMedical.Entities.Dto.Doctors;
 using SarmadMedical.Entities.Dto.User;
 
 namespace SarmadMedical.Services.Abstracts;
@@ -22,4 +23,7 @@ public interface IUserService
     
 
     Task<Result> DeleteUser(int id, CurrentUserDto currentUser, CancellationToken cancellationToken);
+    
+    Task<ListResult<List<DoctorsDto>>> GetAllDoctorsBySpecialityId(DoctorsGetDto doctorsGetDto , CancellationToken cancellationToken);
+
 }
