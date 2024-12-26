@@ -34,4 +34,15 @@ public class MedicalInfoController(
 
         return Ok(result);
     }
+    
+    [HttpGet("[action]")]
+    public async Task<IActionResult> GetMedicalInfoByUserId([FromQuery]int userId,CancellationToken cancellationToken)
+    {
+        var result = await medicalInfoService.GetMedicalInfoByUserId(userId, cancellationToken);
+
+        if (!result.IsSuccess)
+            return BadRequest(result);
+
+        return Ok(result);
+    }
 }
